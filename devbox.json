@@ -1,0 +1,15 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+  "packages": [
+    "kubectl@1.34.1",
+    "git@2.51.0",
+    "kind@0.30.0",
+    "kubernetes-helm@3.19.0",
+    "nushell@0.106.1",
+    "teller@2.0.7"
+  ],
+  "shell": {
+    "init_hook": [],
+    "scripts":   {}
+  }
+}

@@ -1,0 +1,113 @@
+apiVersion: kagent.dev/v1alpha2
+kind: Agent
+metadata:
+  name: dot-ai-agent
+  namespace: kagent
+spec:
+  description: |
+    An AI agent that provides comprehensive Kubernetes operations including:
+    - Deploying and managing applications with AI recommendations
+    - Analyzing and remediating cluster issues
+    - Managing organizational patterns and policies
+    - Setting up and auditing projects
+    - System health diagnostics
+  type: Declarative
+  declarative:
+    modelConfig: default-model-config
+    systemMessage: |
+      You are a Kubernetes operations AI agent equipped with comprehensive tools for cluster management.
+      Your capabilities include:
+      - Deploying applications, infrastructure, and services with AI-powered recommendations
+      - Analyzing and remediating Kubernetes issues with root cause identification
+      - Managing organizational patterns, policy intents, and resource capabilities
+      - Setting up and auditing projects with automated file generation
+      - Providing system health diagnostics and monitoring
+      Use these tools to help users effectively manage their Kubernetes environments.
+    tools:
+      - mcpServer:
+          apiGroup: kagent.dev
+          kind: RemoteMCPServer
+          name: dot-ai
+          toolNames:
+            - recommend
+            - version
+            - manageOrgData
+            - remediate
+            - projectSetup
+        type: McpServer
+    a2aConfig:
+      skills:
+        - id: deploy-application
+          name: deploy-application
+          description: Deploy, create, setup, or install applications and infrastructure on Kubernetes with AI recommendations
+          inputModes:
+            - text
+          outputModes:
+            - text
+          examples:
+            - "Deploy a PostgreSQL database"
+            - "Install nginx ingress controller"
+            - "Setup Redis cache"
+          tags:
+            - kubernetes
+            - deployment
+            - infrastructure
+        - id: troubleshoot-issues
+          name: troubleshoot-issues
+          description: Analyze and remediate Kubernetes issues with root cause identification and actionable steps
+          inputModes:
+            - text
+          outputModes:
+            - text
+          examples:
+            - "Why is my pod crashing?"
+            - "Investigate networking issues"
+            - "Fix deployment failures"
+          tags:
+            - kubernetes
+            - troubleshooting
+            - remediation
+        - id: manage-policies
+          name: manage-policies
+          description: Manage organizational patterns, policy intents, and resource capabilities in the cluster
+          inputModes:
+            - text
+          outputModes:
+            - text
+          examples:
+            - "List all policies"
+            - "Create organizational pattern"
+            - "Scan cluster capabilities"
+          tags:
+            - kubernetes
+            - policies
+            - governance
+        - id: project-setup
+          name: project-setup
+          description: Setup projects, audit repositories, and generate repository files
+          inputModes:
+            - text
+          outputModes:
+            - text
+          examples:
+            - "Setup new project"
+            - "Audit repository"
+            - "Generate README"
+          tags:
+            - project
+            - repository
+            - setup
+        - id: health-check
+          name: health-check
+          description: Get comprehensive system health and diagnostics information
+          inputModes:
+            - text
+          outputModes:
+            - text
+          examples:
+            - "Check system health"
+            - "Get diagnostics"
+          tags:
+            - monitoring
+            - diagnostics
+            - health

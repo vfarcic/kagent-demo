@@ -1,0 +1,9 @@
+apiVersion: kagent.dev/v1alpha2
+kind: RemoteMCPServer
+metadata:
+  name: dot-ai
+  namespace: kagent
+spec:
+  description: Remote MCP server providing Kubernetes management tools
+  url: http://dot-ai-mcp.dot-ai.svc.cluster.local:3456
+  protocol: STREAMABLE_HTTP

@@ -1,0 +1,70 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: dot-ai-kmcp
+  namespace: dot-ai
+  labels:
+    app: dot-ai-kmcp
+rules:
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["create", "update", "patch", "delete"]
+- nonResourceURLs: ["*"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dot-ai-kmcp
+  labels:
+    app: dot-ai-kmcp
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: dot-ai-kmcp
+subjects:
+- kind: ServiceAccount
+  name: dot-ai-kmcp
+  namespace: dot-ai
+---
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: dot-ai-kmcp
+spec:
+  transportType: http
+  httpTransport:
+    targetPort: 3456
+  deployment:
+    image: ghcr.io/vfarcic/dot-ai:latest
+    port: 3456
+    env:
+      TRANSPORT_TYPE: "http"
+      PORT: "3456"
+      HOST: "0.0.0.0"
+      SESSION_MODE: "stateless"
+      QDRANT_URL: "http://dot-ai-mcp-qdrant.dot-ai.svc.cluster.local:6333"
+      KUBERNETES_IN_CLUSTER: "true"
+    secretRefs:
+      - name: dot-ai-kmcp-secrets
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dot-ai-kmcp
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: dot-ai-kmcp.127.0.0.1.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: dot-ai-kmcp
+            port:
+              number: 3456
